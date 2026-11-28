@@ -324,6 +324,15 @@ few emails per hour.
 The project uses the same stack Lovable generates (Vite, React, Tailwind,
 shadcn/ui, Supabase).
 
+## Security
+
+Read this before you put your copy online.
+
+- **Close public sign-ups once your team is in.** Everyone signs up on the login page, and Supabase allows sign-ups by default. When your team's accounts exist, open the Supabase dashboard, go to Authentication > Sign In / Providers and turn off "Allow new users to sign up". Add new people later from Authentication > Users ("Invite user"). If you skip this step, anyone who finds your URL can create an account.
+- **Keys stay on the server.** The frontend only uses the publishable key, which is meant to be public. The service role key is read by the Supabase functions from their environment and never reaches the browser. Keep `.env` out of git (it already is in `.gitignore`).
+- **AI access is per person and opt-in.** The MCP connection is off until a person turns it on for their own account, it goes through OAuth, and the agent works the board with that person's permissions. Ticket text is input to the agent: treat anything an outsider can write into a ticket as untrusted.
+- **The check scripts create a temporary test user** with a random password and delete it at the end. Run them only against a project you own.
+
 ## Make it yours
 
 - `src/prodotto.ts`: product name, initials for the logo, tagline, support

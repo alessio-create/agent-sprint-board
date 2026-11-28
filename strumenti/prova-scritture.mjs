@@ -104,7 +104,7 @@ if (!WORKSPACE) {
 try {
   // ── Un utente con un ruolo operativo ──────────────────────────────────────
   const email = `${MARCA}@esempio.invalid`;
-  const password = "ProvaScritture!2026";
+  const password = `Tmp-${crypto.randomUUID()}-9!`; // random per run: the temporary test user never has a guessable password
   const u = await fetch(`${BASE}/auth/v1/admin/users`, {
     method: "POST",
     headers: { apikey: SEGRETA, authorization: `Bearer ${SEGRETA}`, "content-type": "application/json" },

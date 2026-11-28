@@ -142,7 +142,7 @@ const creati = [];
 
 async function creaUtente(etichetta) {
   const email = `${MARCA}-${etichetta}@esempio.invalid`;
-  const password = "ProvaPermessi!2026";
+  const password = `Tmp-${crypto.randomUUID()}-9!`; // random per run: the temporary test user never has a guessable password
   const r = await fetch(`${BASE}/auth/v1/admin/users`, {
     method: "POST",
     headers: { apikey: SEGRETA, authorization: `Bearer ${SEGRETA}`, "content-type": "application/json" },
