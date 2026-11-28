@@ -80,7 +80,7 @@ export function RoadmapView() {
 
   return (
     <div className="p-4 sm:p-6">
-      <h1 className="text-lg font-semibold mb-6">Roadmap</h1>
+      <h1 className="text-lg font-display font-bold mb-6">Roadmap</h1>
 
       <div className="bg-card border border-border rounded-lg overflow-hidden">
         {/* Quarter headers */}
@@ -116,7 +116,7 @@ export function RoadmapView() {
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: tinta(epic.color) }} />
                   <span className="text-sm font-semibold">{epic.name}</span>
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="font-mono text-[10px] text-muted-foreground">
                     {done}/{total} ticket · {pct}%
                   </span>
                   {epic.targetQuarter && (
@@ -139,7 +139,7 @@ export function RoadmapView() {
                       className="h-full rounded-lg transition-all duration-500"
                       style={{ width: `${pct}%`, backgroundColor: tinta(epic.color, 0.4) }}
                     />
-                    <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold text-foreground/70">
+                    <span className="absolute inset-0 flex items-center justify-center font-mono text-[10px] font-medium text-foreground">
                       {pct}%
                     </span>
                   </div>

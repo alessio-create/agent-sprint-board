@@ -65,7 +65,7 @@ export function DashboardLayout() {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 bg-background">
         <div className="max-w-md text-center">
-          <h1 className="text-lg font-semibold">Questo account non è in nessun team</h1>
+          <h1 className="text-lg font-display font-bold">Questo account non è in nessun team</h1>
           <p className="text-sm text-muted-foreground mt-2">
             L'accesso è riuscito, ma <span className="font-medium text-foreground">{user?.email}</span> non
             risulta fra le persone del board. Chiedete a chi vi ha invitato di aggiungere

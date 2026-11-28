@@ -70,14 +70,14 @@ export function UATTestPlanPage() {
       {/* Header */}
       <div>
         <p className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Collaudo UAT</p>
-        <h1 className="text-xl font-semibold mt-1">{plan.name}</h1>
+        <h1 className="text-xl font-display font-bold mt-1">{plan.name}</h1>
         {plan.description && <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>}
       </div>
 
       {/* Progress summary */}
       <div className="border border-border rounded-lg p-4 space-y-2">
         <div className="flex justify-between text-sm">
-          <span className="font-medium">{Math.round(progress)}% collaudato</span>
+          <span className="font-medium"><span className="font-mono">{Math.round(progress)}%</span> collaudato</span>
           <span className="text-muted-foreground">{total - pending} di {total} eseguiti</span>
         </div>
         <Progress value={progress} className="h-2" />

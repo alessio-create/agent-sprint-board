@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Lock, ArrowLeft, Kanban } from "lucide-react";
+import { Lock, ArrowLeft } from "lucide-react";
 import { PRODOTTO } from "@/prodotto";
+import { Marchio } from "@/components/Marchio";
 
 // Questa pagina mancava.
 //
@@ -59,11 +60,11 @@ export default function ResetPasswordPage() {
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       <div className="hidden lg:flex flex-col justify-between p-12 bg-primary text-primary-foreground">
         <div className="flex items-center gap-2.5">
-          <Kanban className="h-6 w-6" />
-          <span className="text-xl font-bold tracking-tight">{PRODOTTO.nome}</span>
+          <Marchio className="bg-primary-foreground text-primary" />
+          <span className="font-display text-xl font-bold tracking-tight">{PRODOTTO.nome}</span>
         </div>
         <div className="space-y-3">
-          <h1 className="text-4xl font-bold tracking-tight">Scegliete una password nuova.</h1>
+          <h1 className="text-4xl font-display font-bold tracking-tight">Scegliete una password nuova.</h1>
           <p className="text-base text-primary-foreground/80 max-w-md">
             Da qui rientrate subito, senza aspettare un'altra email.
           </p>

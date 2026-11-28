@@ -94,7 +94,7 @@ export function BacklogView() {
   return (
     <div className="p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 sm:mb-6">
-        <h1 className="text-lg font-semibold">Backlog</h1>
+        <h1 className="text-lg font-display font-bold">Backlog</h1>
         <div className="flex items-center justify-between sm:justify-end gap-3">
           <span className="text-sm text-muted-foreground">{backlogTickets.length} tickets</span>
           {permissions.can("create_ticket") && (

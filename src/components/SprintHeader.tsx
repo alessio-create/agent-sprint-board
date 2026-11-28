@@ -33,7 +33,7 @@ export function SprintHeader({ sprint, tickets }: { sprint: Sprint; tickets: Tic
       <div className="border-b border-border px-6 py-4">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold">{sprint.name}</h1>
+            <h1 className="text-lg font-display font-bold">{sprint.name}</h1>
             {sprint.goal && <p className="text-sm text-muted-foreground mt-0.5 truncate">{sprint.goal}</p>}
           </div>
           <div className="flex items-center gap-4 flex-wrap">
@@ -46,12 +46,12 @@ export function SprintHeader({ sprint, tickets }: { sprint: Sprint; tickets: Tic
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Target className="h-4 w-4 text-primary shrink-0" />
-              <span className="font-medium">{completedPoints}</span>
-              <span className="text-muted-foreground">/ {totalPoints} pts</span>
+              <span className="font-mono font-medium">{completedPoints}</span>
+              <span className="font-mono text-muted-foreground">/ {totalPoints} pts</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <Zap className="h-4 w-4 text-warning shrink-0" />
-              <span className="font-medium">{daysRemaining}</span>
+              <span className="font-mono font-medium">{daysRemaining}</span>
               <span className="text-muted-foreground">giorni alla fine</span>
             </div>
             <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">

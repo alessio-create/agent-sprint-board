@@ -274,8 +274,8 @@ export function SprintPlanningView() {
                     {puntiPerGiorno !== null ? (
                       <div className="space-y-1">
                         <div className="flex justify-between text-xs text-muted-foreground">
-                          <span>{committedPoints} / {Math.round(totalCapacity)} pt</span>
-                          <span>{Math.round(capacityPct)}%</span>
+                          <span className="font-mono">{committedPoints} / {Math.round(totalCapacity)} pt</span>
+                          <span className="font-mono">{Math.round(capacityPct)}%</span>
                         </div>
                         <div className="h-2 bg-muted rounded-full overflow-hidden">
                           <div className={`h-full rounded-full transition-all duration-300 ${capacityPct > 90 ? "bg-destructive" : capacityPct > 70 ? "bg-warning" : "bg-primary"}`}

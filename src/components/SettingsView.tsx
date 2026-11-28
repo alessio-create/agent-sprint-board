@@ -133,6 +133,7 @@ export function SettingsView() {
 
   const checkAdminNeeded = useMemo(() => async () => {
     try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- RPC non ancora nei tipi generati
       const { data, error } = await (supabase as any).rpc("default_workspace_needs_admin");
       if (error) throw error;
       setNeedsAdmin(Boolean(data));
@@ -199,6 +200,7 @@ export function SettingsView() {
   const handleClaimAdmin = async () => {
     setClaiming(true);
     try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- RPC non ancora nei tipi generati
       const { error } = await (supabase as any).rpc("claim_workspace_admin", { _display_name: null });
       if (error) throw error;
       toast.success("Adesso siete amministratore");
@@ -374,7 +376,7 @@ export function SettingsView() {
   return (
     <div className="p-4 sm:p-6 max-w-6xl space-y-6">
       <div>
-        <h1 className="text-lg font-semibold">Impostazioni</h1>
+        <h1 className="text-lg font-display font-bold">Impostazioni</h1>
         <p className="text-sm text-muted-foreground mt-1">Gestite il team e guardate cosa può fare ogni ruolo.</p>
       </div>
 

@@ -12,7 +12,7 @@ export function RestrictedAccess({ page, role }: { page: AppPage; role: Platform
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
         <ShieldAlert className="h-6 w-6" />
       </div>
-      <h1 className="text-lg font-semibold">Accesso non consentito</h1>
+      <h1 className="text-lg font-display font-bold">Accesso non consentito</h1>
       <p className="mt-2 max-w-md text-sm text-muted-foreground">
         Il ruolo {getRoleLabel(role)} non ha accesso a {pageLabels[page].toLowerCase()}.
       </p>

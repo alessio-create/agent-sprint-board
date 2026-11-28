@@ -45,7 +45,7 @@ export function UATView() {
     <div className="p-4 sm:p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Collaudo UAT</h1>
+          <h1 className="text-xl font-display font-bold">Collaudo UAT</h1>
           <p className="text-sm text-muted-foreground mt-1">Gestire i piani e seguire il collaudo</p>
         </div>
         {permissions.can("create_uat_plan") && <Button onClick={() => setCreateOpen(true)} size="sm" className="w-full sm:w-auto min-h-11 sm:min-h-0">

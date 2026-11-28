@@ -43,7 +43,7 @@ export function EpicsView() {
   if (loading) {
     return (
       <div className="p-4 sm:p-6">
-        <h1 className="text-lg font-semibold mb-6">Epiche</h1>
+        <h1 className="text-lg font-display font-bold mb-6">Epiche</h1>
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
             <div key={i} className="bg-card border border-border rounded-lg p-5 animate-pulse">
@@ -62,7 +62,7 @@ export function EpicsView() {
   return (
     <div className="p-4 sm:p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-lg font-semibold">Epiche</h1>
+        <h1 className="text-lg font-display font-bold">Epiche</h1>
         {permissions.can("create_epic") && (
           <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={() => setShowCreate(true)}>
             <Plus className="h-3.5 w-3.5" /> Nuova epica
@@ -112,7 +112,7 @@ export function EpicsView() {
                     {epic.targetQuarter && <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded">{epic.targetQuarter}</span>}
                   </button>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-muted-foreground">{donePoints}/{totalPoints} pts</span>
+                    <span className="font-mono text-xs text-muted-foreground">{donePoints}/{totalPoints} pts</span>
                     <span className="text-sm text-muted-foreground">{done}/{total} tickets</span>
                     {permissions.can("edit_epic") && <Button size="icon" variant="ghost" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setEditName(epic.name); setEditingEpic(epic.id); }}>
                       <Pencil className="h-3 w-3" />
@@ -124,7 +124,7 @@ export function EpicsView() {
                 </div>
                 <div className="px-5 pb-4">
                   <Progress value={pct} className="h-2" />
-                  <p className="text-xs text-muted-foreground mt-2">{pct}% complete</p>
+                  <p className="font-mono text-xs text-muted-foreground mt-2">{pct}% complete</p>
                 </div>
                 {isExpanded && (
                   <div className="px-5 pb-5 space-y-2 border-t border-border pt-3">

@@ -5,7 +5,8 @@ import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, ArrowLeft, Kanban } from "lucide-react";
+import { Mail, ArrowLeft } from "lucide-react";
+import { Marchio } from "@/components/Marchio";
 
 export default function ForgotPasswordPage() {
   const { resetPassword } = useAuth();
@@ -28,11 +29,11 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       <div className="hidden lg:flex flex-col justify-between p-12 bg-primary text-primary-foreground">
         <div className="flex items-center gap-2.5">
-          <Kanban className="h-6 w-6" />
-          <span className="text-xl font-bold tracking-tight">{PRODOTTO.nome}</span>
+          <Marchio className="bg-primary-foreground text-primary" />
+          <span className="font-display text-xl font-bold tracking-tight">{PRODOTTO.nome}</span>
         </div>
         <div className="space-y-3">
-          <h1 className="text-4xl font-bold tracking-tight">Si rientra in un click.</h1>
+          <h1 className="text-4xl font-display font-bold tracking-tight">Si rientra in un click.</h1>
           <p className="text-base text-primary-foreground/80 max-w-md">
             Vi mandiamo un link sicuro per scegliere una password nuova e rientrare.
           </p>

@@ -15,7 +15,7 @@ export default function PaginaAgente() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-lg font-semibold">Agente di codice</h1>
+        <h1 className="text-lg font-display font-bold">Agente di codice</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Il collegamento è personale: quello che accendete qui vale per il vostro
           account e per nessun altro, e potete spegnerlo quando volete.

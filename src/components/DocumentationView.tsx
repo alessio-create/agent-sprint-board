@@ -71,7 +71,7 @@ export function DocumentationView() {
             </div>
             <div>
               <Badge variant="secondary" className="mb-2">Guida</Badge>
-              <h1 className="text-3xl font-semibold tracking-tight text-foreground">Guida</h1>
+              <h1 className="text-3xl font-display font-bold tracking-tight text-foreground">Guida</h1>
             </div>
           </div>
           <p className="max-w-3xl text-sm leading-6 text-muted-foreground">

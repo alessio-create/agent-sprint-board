@@ -3,9 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { AnimateOnScroll } from "@/components/AnimateOnScroll";
-import { Kanban, Target, ArrowRight, Terminal } from "lucide-react";
+import { Target, ArrowRight, Terminal } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { PRODOTTO } from "@/prodotto";
+import { Marchio } from "@/components/Marchio";
 
 // La vetrina.
 //
@@ -94,8 +95,8 @@ export default function LandingPage() {
         <nav className="relative z-10">
           <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-2.5 animate-[fadeDown_0.7s_ease-out]">
-              <Kanban className="h-7 w-7 text-white" strokeWidth={2.25} />
-              <span className="text-lg font-semibold tracking-tight">{PRODOTTO.nome}</span>
+              <Marchio />
+              <span className="font-display text-lg font-bold tracking-tight">{PRODOTTO.nome}</span>
             </div>
             {/* Un bottone solo. Prima ce n'erano due, «Log in» e «Get started»,
                 che portavano in due posti diversi per fare la stessa cosa. */}
@@ -109,7 +110,7 @@ export default function LandingPage() {
 
         <div className="relative z-10 flex-1 flex items-center justify-center px-6 pt-8 pb-24">
           <div className="max-w-4xl mx-auto w-full text-center">
-            <h1 className="text-6xl md:text-8xl lg:text-[112px] font-semibold tracking-[-0.04em] leading-[0.95] mb-7 opacity-0 animate-[heroRise_1s_cubic-bezier(0.16,1,0.3,1)_0.1s_forwards]">
+            <h1 className="text-6xl md:text-8xl lg:text-[112px] font-display font-bold tracking-[-0.04em] leading-[0.95] mb-7 opacity-0 animate-[heroRise_1s_cubic-bezier(0.16,1,0.3,1)_0.1s_forwards]">
               Pianificate lo sprint.
               <br />
               Consegnate il lavoro.
@@ -394,8 +395,8 @@ export default function LandingPage() {
       <footer className="border-t border-border py-10 px-6 bg-background">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <Kanban className="h-6 w-6 text-primary" />
-            <span className="text-sm font-semibold">{PRODOTTO.nome}</span>
+            <Marchio />
+            <span className="font-display text-sm font-bold">{PRODOTTO.nome}</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
             <Link to="/login" className="hover:text-foreground">

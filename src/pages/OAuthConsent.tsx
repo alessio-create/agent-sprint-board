@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Kanban, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { PRODOTTO } from "@/prodotto";
+import { Marchio } from "@/components/Marchio";
 
 // La schermata dove una persona autorizza un agente.
 //
@@ -123,13 +124,13 @@ export default function OAuthConsent() {
     <main className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-sm">
         <div className="flex items-center gap-2 mb-6">
-          <Kanban className="h-5 w-5 text-primary" />
-          <span className="text-sm font-medium">{PRODOTTO.nome}</span>
+          <Marchio />
+          <span className="font-display text-sm font-bold">{PRODOTTO.nome}</span>
         </div>
 
         {errore ? (
           <>
-            <h1 className="text-lg font-semibold mb-2">Non riesco a caricare questa richiesta</h1>
+            <h1 className="text-lg font-display font-bold mb-2">Non riesco a caricare questa richiesta</h1>
             <p className="text-sm text-muted-foreground">{errore}</p>
             <p className="text-xs text-muted-foreground mt-4">
               Se il problema resta, scrivete a{" "}
@@ -145,7 +146,7 @@ export default function OAuthConsent() {
           </div>
         ) : (
           <>
-            <h1 className="text-lg font-semibold mb-2">Collegare {nomeClient} al vostro account?</h1>
+            <h1 className="text-lg font-display font-bold mb-2">Collegare {nomeClient} al vostro account?</h1>
             <p className="text-sm text-muted-foreground mb-4">
               Potrà leggere e aggiornare epiche, sprint e ticket <strong className="text-foreground">come voi</strong>:
               con i vostri permessi, né più né meno.

@@ -146,12 +146,12 @@ export function BoardView() {
               <Droppable key={col.key} droppableId={col.key}>
                 {(provided, snapshot) => (
                   <div ref={provided.innerRef} {...provided.droppableProps}
-                    className={`flex-shrink-0 w-72 min-w-[280px] snap-center flex flex-col rounded-lg transition-all duration-200 ${
-                      snapshot.isDraggingOver ? "bg-primary/5 ring-2 ring-primary/30 shadow-lg" : ""
+                    className={`flex-shrink-0 w-72 min-w-[280px] snap-center flex flex-col rounded-lg p-2.5 transition-all duration-200 ${
+                      snapshot.isDraggingOver ? "bg-primary/5 ring-2 ring-primary/30 shadow-lg" : "bg-muted dark:bg-white/[0.03]"
                     } ${isFocused ? "ring-1 ring-primary/20" : ""}`}>
-                    <div className="flex items-center gap-2 px-2 pb-3">
+                    <div className="flex items-center gap-2 px-1 pt-0.5 pb-3">
                       <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{col.label}</h3>
-                      <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full font-medium">{colTickets.length}</span>
+                      <span className="text-[10px] bg-card text-muted-foreground px-1.5 py-0.5 rounded-full font-mono">{colTickets.length}</span>
                     </div>
                     <div className="flex-1 space-y-2 min-h-[120px]" role="list" aria-label={`${col.label} column`}>
                       {loading ? (<><SkeletonCard />{col.key !== "done" && <SkeletonCard />}</>) : (
@@ -173,8 +173,8 @@ export function BoardView() {
                             </Draggable>
                           ))}
                           {colTickets.length === 0 && !snapshot.isDraggingOver && (
-                            <div className="border-2 border-dashed border-border/50 rounded-lg h-24 flex items-center justify-center">
-                              <p className="text-xs text-muted-foreground/50">Trascinate qui i ticket</p>
+                            <div className="border-2 border-dashed border-border rounded-lg h-24 flex items-center justify-center">
+                              <p className="text-xs text-muted-foreground">Trascinate qui i ticket</p>
                             </div>
                           )}
                         </>

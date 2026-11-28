@@ -1,5 +1,6 @@
 /* Marchio di esempio — copia questo file, non modificarlo.
-   Un indaco: sostituiscilo coi tuoi colori, in tutti e due i blocchi
+   Il blu cobalto di Cream & Ink (lo stile condiviso con open-crm):
+   sostituiscilo coi tuoi colori, in tutti e due i blocchi
    (:root e .dark), e aggiorna l'import in src/main.tsx.
 
    Niente @layer qui dentro: questo file si carica DOPO index.css, dove :root e
@@ -7,11 +8,11 @@
    dentro un layer, quindi queste variabili vincono senza bisogno di !important.
 
    Qui dentro ci sono SOLO colori. Nessun @import di caratteri e nessuna regola
-   sul body: il carattere lo decide index.css (Inter), e una @import messa qui
+   sul body: i caratteri li carica index.html (Inter, Space Grotesk, JetBrains Mono), e una @import messa qui
    lo scavalcherebbe in ogni schermata senza che nessuno se ne accorga.
 
-   I valori sono in HSL SENZA la funzione hsl() — `243 75% 59%`, non
-   `hsl(243 75% 59%)` e non `#4f46e5`. È il formato che si aspetta Tailwind,
+   I valori sono in HSL SENZA la funzione hsl() — `215 86% 43%`, non
+   `hsl(215 86% 43%)` e non `#0F5FCC`. È il formato che si aspetta Tailwind,
    che ci costruisce sopra le varianti con l'opacità.
 
    Attenzione al blocco .dark: nel template di partenza NON ridefiniva
@@ -25,41 +26,41 @@
    c'era: se aggiungete un token, aggiungetelo anche alla riga che lo elenca. */
 
 :root {
-  --primary: 243 75% 59%;
+  --primary: 215 86% 43%;
   --primary-foreground: 0 0% 100%;
-  --ring: 243 75% 59%;
+  --ring: 215 86% 43%;
 
-  --secondary: 243 20% 96%;
-  --secondary-foreground: 243 15% 15%;
-  --accent: 243 20% 96%;
-  --accent-foreground: 243 15% 15%;
-  --muted: 243 18% 96%;
-  --muted-foreground: 243 10% 45%;
-  --border: 243 12% 90%;
-  --input: 243 12% 90%;
+  --secondary: 42 38% 89%;
+  --secondary-foreground: 230 15% 6%;
+  --accent: 42 38% 89%;
+  --accent-foreground: 230 15% 6%;
+  --muted: 42 38% 89%;
+  --muted-foreground: 44 9% 38%;
+  --border: 43 26% 81%;
+  --input: 43 26% 81%;
 
   /* La barra laterale ha i suoi token, e stanno in index.css: senza queste due
      righe restavano quelli dello starter per OGNI cliente, e ogni anello di
-     focus nella barra si vedeva indaco. Non si nota guardando: si nota solo
-     navigando con la tastiera. */
-  --sidebar-primary: 243 75% 59%;
-  --sidebar-ring: 243 75% 59%;
+     focus nella barra restava del colore sbagliato. Non si nota guardando: si
+     nota solo navigando con la tastiera. */
+  --sidebar-primary: 215 86% 43%;
+  --sidebar-ring: 215 86% 43%;
 }
 
 .dark {
-  --primary: 243 90% 72%;
-  --primary-foreground: 243 30% 10%;
-  --ring: 243 90% 72%;
+  --primary: 215 88% 62%;
+  --primary-foreground: 230 15% 6%;
+  --ring: 215 88% 62%;
 
-  --secondary: 243 15% 18%;
-  --secondary-foreground: 0 0% 98%;
-  --accent: 243 15% 18%;
-  --accent-foreground: 0 0% 98%;
-  --muted: 243 15% 18%;
-  --muted-foreground: 243 10% 65%;
-  --border: 243 12% 22%;
-  --input: 243 12% 22%;
+  --secondary: 228 12% 16%;
+  --secondary-foreground: 43 46% 94%;
+  --accent: 228 12% 18%;
+  --accent-foreground: 43 46% 94%;
+  --muted: 228 12% 15%;
+  --muted-foreground: 42 10% 62%;
+  --border: 228 12% 18%;
+  --input: 228 12% 18%;
 
-  --sidebar-primary: 243 90% 72%;
-  --sidebar-ring: 243 90% 72%;
+  --sidebar-primary: 215 88% 62%;
+  --sidebar-ring: 215 88% 62%;
 }

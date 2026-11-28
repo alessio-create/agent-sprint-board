@@ -1,115 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* I caratteri (Inter, Space Grotesk, JetBrains Mono) si caricano da index.html. */
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 228 14% 10%;
+    /* Cream & Ink: lo stile condiviso con open-crm. Stessi valori nei due
+       repository: se ne cambiate uno, cambiate anche l'altro. */
+    --background: 43 46% 94%;
+    --foreground: 230 15% 6%;
 
     --card: 0 0% 100%;
-    --card-foreground: 228 14% 10%;
+    --card-foreground: 230 15% 6%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 228 14% 10%;
+    --popover-foreground: 230 15% 6%;
 
-    --primary: 243 75% 59%;
+    --primary: 215 86% 43%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 228 14% 18%;
+    --secondary: 42 38% 89%;
+    --secondary-foreground: 230 15% 6%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 42 38% 89%;
+    --muted-foreground: 44 9% 38%;
 
-    --accent: 220 14% 94%;
-    --accent-foreground: 228 14% 10%;
+    --accent: 42 38% 89%;
+    --accent-foreground: 230 15% 6%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 41%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 14% 90%;
-    --input: 220 14% 90%;
-    --ring: 243 75% 59%;
+    --border: 43 26% 81%;
+    --input: 43 26% 81%;
+    --ring: 215 86% 43%;
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
 
-    --sidebar-background: 220 14% 98%;
-    --sidebar-foreground: 220 10% 35%;
-    --sidebar-primary: 243 75% 59%;
+    /* La barra laterale è d'inchiostro, in tutti e due i temi. */
+    --sidebar-background: 230 15% 6%;
+    --sidebar-foreground: 43 46% 94%;
+    --sidebar-muted: 44 14% 68%;
+    --sidebar-primary: 215 86% 43%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 94%;
-    --sidebar-accent-foreground: 228 14% 10%;
-    --sidebar-border: 220 14% 90%;
-    --sidebar-ring: 243 75% 59%;
+    --sidebar-accent: 43 46% 94%;
+    --sidebar-accent-foreground: 230 15% 6%;
+    --sidebar-border: 230 12% 14%;
+    --sidebar-ring: 215 86% 43%;
 
-    /* Custom tokens */
-    --priority-p0: 0 72% 51%;
-    --priority-p1: 25 80% 40%;
-    --priority-p2: 220 20% 49%;
-    --success: 142 56% 33%;
+    /* Custom tokens. Misurati come TESTO nelle pastiglie `bg-x/15 text-x`:
+       almeno 4,5 : 1 sulla carta bianca e sul fondo crema. Vanno rimisurati
+       se li cambiate. */
+    --priority-p0: 0 72% 41%;
+    --priority-p1: 25 80% 33%;
+    --priority-p2: 220 20% 40%;
+    --success: 142 56% 27%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 77% 34%;
+    --warning: 38 77% 28%;
     --warning-foreground: 0 0% 100%;
-    --info: 199 74% 38%;
+    --info: 199 74% 31%;
     --info-foreground: 0 0% 100%;
 
-    --epic-auth: 280 77% 50%;
-    --epic-dashboard: 199 74% 38%;
-    --epic-api: 142 56% 33%;
+    --epic-auth: 280 77% 45%;
+    --epic-dashboard: 199 74% 31%;
+    --epic-api: 142 56% 27%;
   }
 
   .dark {
-    --background: 228 14% 10%;
-    --foreground: 220 14% 90%;
-    --card: 228 14% 13%;
-    --card-foreground: 220 14% 90%;
-    --popover: 228 14% 15%;
-    --popover-foreground: 220 14% 90%;
-    --secondary: 228 14% 18%;
-    --secondary-foreground: 220 14% 80%;
-    --muted: 228 14% 16%;
-    --muted-foreground: 220 10% 50%;
-    --accent: 228 14% 20%;
-    --accent-foreground: 220 14% 90%;
-    --border: 228 14% 20%;
-    --input: 228 14% 20%;
+    --background: 230 15% 6%;
+    --foreground: 43 46% 94%;
+    --card: 228 14% 10%;
+    --card-foreground: 43 46% 94%;
+    --popover: 228 14% 12%;
+    --popover-foreground: 43 46% 94%;
+    --primary: 215 88% 62%;
+    --primary-foreground: 230 15% 6%;
+    --secondary: 228 12% 16%;
+    --secondary-foreground: 43 46% 94%;
+    --muted: 228 12% 15%;
+    --muted-foreground: 42 10% 62%;
+    --accent: 228 12% 18%;
+    --accent-foreground: 43 46% 94%;
+    --border: 228 12% 18%;
+    --input: 228 12% 18%;
+    --ring: 215 88% 62%;
 
-    /* Il rosso del tema chiaro (0 72% 51%) restava identico qui, e su questo
-       fondo dava 3,72 : 1 — sotto il 4,5 : 1 che chiede lo standard. Riguarda
-       le sole scritte che avvisano di una cosa distruttiva: la parola
-       «Elimina», il messaggio di errore. Misurato, non stimato: 5,42 : 1 il
-       testo sul fondo, 5,27 : 1 la scritta dentro il bottone pieno.
+    /* Il rosso del tema chiaro restava identico qui, e sul fondo scuro
+       scendeva sotto il 4,5 : 1 che chiede lo standard. Riguarda le sole
+       scritte che avvisano di una cosa distruttiva: la parola «Elimina», il
+       messaggio di errore. Misurato, non stimato: 5,87 : 1 sul fondo, 5,42 : 1
+       sulla carta.
        Non sta nel foglio di marchio perché NON è un colore del cliente: il
        rosso di «stai per cancellare» è lo stesso per tutti. */
     --destructive: 0 80% 65%;
     --destructive-foreground: 0 30% 12%;
 
-
-    /* ⚠️ LA TAVOLOZZA SEMANTICA, che qui dentro non c'era proprio.
-       Questi nove colori erano definiti una volta sola, in :root, e valevano
-       identici nei due temi. Misurati come TESTO — ed è così che si usano, in
-       pastiglie tipo `text-success bg-success/15` e nelle etichette delle
-       epiche — fallivano quasi tutti: verde 2,30 : 1 sul bianco, ambra 2,14,
-       azzurro 2,85, e il rosso P0 3,72 sul fondo scuro. Il minimo è 4,5.
-       Adesso ogni valore è calcolato per il fondo del suo tema, e va
-       rimisurato se lo si cambia. */
-    --priority-p0: 0 72% 60%;
+    /* ⚠️ LA TAVOLOZZA SEMANTICA del tema scuro. Misurata come TESTO, nelle
+       pastiglie `bg-x/15 text-x` sulla carta: almeno 4,5 : 1. Va rimisurata
+       se la si cambia. */
+    --priority-p0: 0 72% 66%;
     --priority-p1: 25 80% 50%;
-    --priority-p2: 220 10% 53%;
+    --priority-p2: 220 10% 59%;
     --success: 142 56% 50%;
     --warning: 38 77% 50%;
     --info: 199 74% 50%;
-    --epic-auth: 280 52% 60%;
+    --epic-auth: 280 52% 66%;
     --epic-dashboard: 199 74% 50%;
     --epic-api: 142 56% 50%;
-    --sidebar-background: 228 14% 8%;
-    --sidebar-foreground: 220 10% 55%;
-    --sidebar-accent: 228 14% 14%;
-    --sidebar-accent-foreground: 220 14% 90%;
-    --sidebar-border: 228 14% 16%;
+
+    --sidebar-primary: 215 88% 62%;
+    --sidebar-primary-foreground: 230 15% 6%;
+    --sidebar-ring: 215 88% 62%;
   }
 }
 
@@ -129,6 +131,7 @@
 @layer utilities {
   .font-mono-id {
     font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
   }
 
   .scrollbar-thin {

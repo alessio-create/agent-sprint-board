@@ -116,7 +116,7 @@ export function AnalyticsView() {
   if (loading) {
     return (
       <div className="p-4 sm:p-6 space-y-8 max-w-5xl">
-        <h1 className="text-lg font-semibold">Velocity e analisi</h1>
+        <h1 className="text-lg font-display font-bold">Velocity e analisi</h1>
         <SkeletonChart />
         <SkeletonChart />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6"><SkeletonChart /><SkeletonChart /></div>
@@ -136,7 +136,7 @@ export function AnalyticsView() {
   if (hasNoData) {
     return (
       <div className="p-4 sm:p-6 max-w-5xl">
-        <h1 className="text-lg font-semibold mb-8">Velocity e analisi</h1>
+        <h1 className="text-lg font-display font-bold mb-8">Velocity e analisi</h1>
         <div className="flex flex-col items-center justify-center py-16 text-center">
           <Inbox className="h-12 w-12 text-muted-foreground/30 mb-4" />
           <h2 className="text-base font-medium mb-1">Ancora nessun dato da mostrare</h2>
@@ -148,7 +148,7 @@ export function AnalyticsView() {
 
   return (
     <div className="p-4 sm:p-6 space-y-8 max-w-5xl">
-      <h1 className="text-lg font-semibold">Velocity e analisi</h1>
+      <h1 className="text-lg font-display font-bold">Velocity e analisi</h1>
 
       {/* Velocity */}
       <div className="bg-card border border-border rounded-lg p-5">

@@ -5,9 +5,10 @@ import { useAuth, messaggioDiAccesso } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, Lock, User, Kanban, LayoutDashboard, TrendingUp, Sparkles } from "lucide-react";
+import { Mail, Lock, User, LayoutDashboard, TrendingUp, Sparkles } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { toast } from "sonner";
+import { Marchio } from "@/components/Marchio";
 
 export default function SignupPage() {
   const { signUp, user, loading } = useAuth();
@@ -49,7 +50,7 @@ export default function SignupPage() {
       await signUp(email, password, name);
       toast.success("Vi abbiamo mandato un'email per confermare l'account: apritela prima di entrare.");
       navigate(rawNext ? `/login?next=${encodeURIComponent(next)}` : "/login");
-    } catch (err: any) {
+    } catch (err) {
       setError(messaggioDiAccesso(err));
     } finally {
       setSubmitting(false);
@@ -74,14 +75,14 @@ export default function SignupPage() {
 
         {/* Top: brand */}
         <div className="relative z-10 flex items-center gap-2.5 opacity-0 animate-[fadeDown_0.7s_ease-out_forwards]">
-          <Kanban className="h-6 w-6" strokeWidth={2.25} />
-          <span className="text-lg font-semibold tracking-tight">{PRODOTTO.nome}</span>
+          <Marchio />
+          <span className="font-display text-lg font-bold tracking-tight">{PRODOTTO.nome}</span>
         </div>
 
         {/* Middle: headline + feature pills */}
         <div className="relative z-10 space-y-8 max-w-md">
           <div className="space-y-4 opacity-0 animate-[heroRise_1s_cubic-bezier(0.16,1,0.3,1)_0.1s_forwards]">
-            <h1 className="text-5xl font-semibold tracking-[-0.03em] leading-[1.02]">
+            <h1 className="text-5xl font-display font-bold tracking-[-0.03em] leading-[1.02]">
               Start shipping<br />faster.
             </h1>
             <p className="text-base text-white/65 font-light leading-relaxed max-w-sm">

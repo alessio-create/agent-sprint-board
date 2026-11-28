@@ -1,10 +1,11 @@
 import { PRODOTTO } from "@/prodotto";
-import { LayoutDashboard, List, CalendarRange, BarChart3, Layers, Settings, Kanban, Map, ClipboardCheck, BookOpen, Bot } from "lucide-react";
+import { LayoutDashboard, List, CalendarRange, BarChart3, Layers, Settings, Map, ClipboardCheck, BookOpen, Bot } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/lib/auth-context";
 import { usePermissions } from "@/hooks/use-permissions";
 import { AppPage } from "@/lib/permissions";
 import { MemberAvatar } from "@/components/TicketBadges";
+import { Marchio } from "@/components/Marchio";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
@@ -35,23 +36,23 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
-      <SidebarHeader className="px-4 py-5 border-b border-sidebar-border">
+      <SidebarHeader className="px-4 py-5 border-b border-sidebar-border group-data-[collapsible=icon]:px-[9px]">
         <div className="flex items-center gap-2.5">
-          <Kanban className="h-6 w-6 text-primary shrink-0" />
-          {!collapsed && <span className="text-sm font-semibold tracking-tight">{PRODOTTO.nome}</span>}
+          <Marchio />
+          {!collapsed && <span className="font-display text-[15px] font-bold tracking-tight text-sidebar-foreground">{PRODOTTO.nome}</span>}
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] uppercase tracking-widest">Navigazione</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-[10px] uppercase tracking-widest text-sidebar-muted">Navigazione</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {visibleNavItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink to={item.url} end={item.url === "/dashboard"}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
-                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-sidebar-muted hover:bg-white/[0.06] hover:text-sidebar-foreground transition-colors"
+                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-semibold hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                     >
                       <item.icon className="h-4 w-4 shrink-0" />
                       {!collapsed && <span>{item.title}</span>}
@@ -65,11 +66,11 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border px-3 py-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <MemberAvatar name={user?.name || user?.email || "User"} avatar={initials} size="sm" />
+          <MemberAvatar name={user?.name || user?.email || "User"} avatar={initials} size="sm" className="bg-sidebar-accent text-sidebar-accent-foreground" />
           {!collapsed && (
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium truncate">{user?.name || "User"}</p>
-              <p className="text-[10px] text-muted-foreground truncate">{user?.email}</p>
+              <p className="text-xs font-medium truncate text-sidebar-foreground">{user?.name || "User"}</p>
+              <p className="text-[10px] text-sidebar-muted truncate">{user?.email}</p>
             </div>
           )}
         </div>

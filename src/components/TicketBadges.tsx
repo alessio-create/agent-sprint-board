@@ -1,5 +1,6 @@
 import { Bug, Lightbulb, CheckSquare, Tag } from "lucide-react";
 import { TicketType, Priority, TicketLabel, LABEL_COLORS } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 export function TypeIcon({ type, className = "h-4 w-4" }: { type: TicketType; className?: string }) {
   switch (type) {
@@ -26,10 +27,10 @@ export function PriorityBar({ priority }: { priority: Priority }) {
   return <div className={`absolute left-0 top-0 bottom-0 w-1 rounded-l-lg ${PRIORITY_BAR_COLORS[priority]}`} />;
 }
 
-export function MemberAvatar({ name, avatar, size = "sm" }: { name: string; avatar: string; size?: "sm" | "md" | "lg" }) {
+export function MemberAvatar({ name, avatar, size = "sm", className }: { name: string; avatar: string; size?: "sm" | "md" | "lg"; className?: string }) {
   const s = size === "sm" ? "h-6 w-6 text-[10px]" : size === "md" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm";
   return (
-    <div className={`${s} rounded-full bg-primary/20 text-primary font-semibold flex items-center justify-center shrink-0`} title={name}>
+    <div className={cn(s, "rounded-full bg-primary/15 text-primary font-semibold flex items-center justify-center shrink-0", className)} title={name}>
       {avatar}
     </div>
   );
