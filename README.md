@@ -18,6 +18,84 @@ exactly what its human can, nothing more.
 > identifiers (`prossimo_ticket`, `prendi_ticket`, ...). Translating it is a
 > welcome contribution.
 
+## Tour
+
+The screenshots below come from a demo project filled with a made-up team and
+made-up tickets.
+
+![A quick walk through the board, a ticket, planning, epics, roadmap, UAT, analytics and the coding agent page](docs/media/00-overview.gif)
+
+### Board
+
+The active sprint as a kanban board: drag a ticket from one column to the next,
+and filter by person or ticket type.
+
+![Dragging a ticket from In Progress to In Review](docs/media/01-board.gif)
+
+### Ticket detail
+
+Clicking a card opens the ticket with its fields, description, acceptance
+criteria, labels, subtasks, attachments, related tickets, comments and activity
+log.
+
+![Opening a ticket and scrolling to its comments and activity log](docs/media/02-ticket.gif)
+
+### Backlog
+
+Every ticket that is not in a sprint, grouped by epic, with search and filters
+by epic, priority, assignee and type.
+
+![Searching the backlog](docs/media/03-backlog.gif)
+
+### Sprint planning
+
+Pick a sprint and drag backlog tickets into it; the capacity bar compares the
+planned points with the team's available days and recent velocity.
+
+![Dragging two backlog tickets into the next sprint](docs/media/04-planning.gif)
+
+### Epics
+
+Each epic shows its target quarter and how many of its points and tickets are
+done; expand it to see the tickets.
+
+![Expanding an epic to see its tickets](docs/media/05-epics.gif)
+
+### Roadmap
+
+Epics on a timeline of four quarters starting from the current one, with a
+marker for today and each epic's progress.
+
+![The roadmap with a marker for today](docs/media/06-roadmap.png)
+
+### UAT
+
+Test plans with test cases that a tester marks as passed, failed or blocked,
+linked to tickets, and a sign-off once every case has run.
+
+![Marking a test case as passed](docs/media/07-uat.gif)
+
+### Analytics
+
+Velocity per sprint (committed against completed), the active sprint's
+burndown, how long tickets take to close, and the work delivered by each person.
+
+![Velocity, burndown and the other charts](docs/media/08-analytics.gif)
+
+### Coding agent
+
+Each person switches the agent connection on for their own account, and the page
+shows the MCP server address to give to Claude Code or another MCP client.
+
+![Switching the agent connection on](docs/media/09-agent.gif)
+
+### Team and roles
+
+The settings page lists the people on the team with their role and available
+days per sprint, and explains what each of the five roles can do.
+
+![The team list and the roles](docs/media/10-team.png)
+
 ## Features
 
 What the code actually does today:

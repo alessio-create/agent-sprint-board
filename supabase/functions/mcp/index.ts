@@ -46,7 +46,7 @@ import spostaTicket from "./tools/sposta-ticket.ts";
 // Il nome del prodotto per il cliente. Cambialo insieme a src/prodotto.ts:
 // qui non si può importare quel file (è codice del browser, con l'alias @).
 // Lo imposta `npx supabase secrets set NOME_PRODOTTO=…`.
-const NOME_PRODOTTO = Deno.env.get("NOME_PRODOTTO") ?? "Starter Sprint Board";
+const NOME_PRODOTTO = Deno.env.get("NOME_PRODOTTO") ?? "Agent Sprint Board";
 
 const STRUMENTI: ToolDefinition[] = [
   // Leggere

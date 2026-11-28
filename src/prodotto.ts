@@ -11,9 +11,9 @@
 
 export const PRODOTTO = {
   /** Il nome che si legge nella barra laterale e nelle pagine di accesso. */
-  nome: "Starter Sprint Board",
+  nome: "Agent Sprint Board",
   /** La sigla per il quadratino del logo e per l'icona della linguetta. */
-  sigla: "S",
+  sigla: "A",
   /** Una riga: cos'è, detto al cliente. Titolo del browser e vetrina. */
   promessa: "Il board del team",
   /** Dove scrive chi ha bisogno di aiuto. */
