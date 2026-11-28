@@ -1,3 +1,5 @@
+<img src="docs/media/banner.svg" width="100%" alt="Agent Sprint Board: the agile board AI coding agents work through MCP. MCP server with 12 tools, sprints, kanban, UAT, MIT.">
+
 # Agent Sprint Board
 
 An agile board for software teams that AI coding agents can work through MCP.
