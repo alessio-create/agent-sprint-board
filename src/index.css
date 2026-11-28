@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 228 14% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 228 14% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 14% 10%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 228 14% 18%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 220 14% 94%;
+    --accent-foreground: 228 14% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 90%;
+    --input: 220 14% 90%;
+    --ring: 243 75% 59%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 14% 98%;
+    --sidebar-foreground: 220 10% 35%;
+    --sidebar-primary: 243 75% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 94%;
+    --sidebar-accent-foreground: 228 14% 10%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 243 75% 59%;
+
+    /* Custom tokens */
+    --priority-p0: 0 72% 51%;
+    --priority-p1: 25 80% 40%;
+    --priority-p2: 220 20% 49%;
+    --success: 142 56% 33%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 77% 34%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 74% 38%;
+    --info-foreground: 0 0% 100%;
+
+    --epic-auth: 280 77% 50%;
+    --epic-dashboard: 199 74% 38%;
+    --epic-api: 142 56% 33%;
+  }
+
+  .dark {
+    --background: 228 14% 10%;
+    --foreground: 220 14% 90%;
+    --card: 228 14% 13%;
+    --card-foreground: 220 14% 90%;
+    --popover: 228 14% 15%;
+    --popover-foreground: 220 14% 90%;
+    --secondary: 228 14% 18%;
+    --secondary-foreground: 220 14% 80%;
+    --muted: 228 14% 16%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 228 14% 20%;
+    --accent-foreground: 220 14% 90%;
+    --border: 228 14% 20%;
+    --input: 228 14% 20%;
+
+    /* Il rosso del tema chiaro (0 72% 51%) restava identico qui, e su questo
+       fondo dava 3,72 : 1 — sotto il 4,5 : 1 che chiede lo standard. Riguarda
+       le sole scritte che avvisano di una cosa distruttiva: la parola
+       «Elimina», il messaggio di errore. Misurato, non stimato: 5,42 : 1 il
+       testo sul fondo, 5,27 : 1 la scritta dentro il bottone pieno.
+       Non sta nel foglio di marchio perché NON è un colore del cliente: il
+       rosso di «stai per cancellare» è lo stesso per tutti. */
+    --destructive: 0 80% 65%;
+    --destructive-foreground: 0 30% 12%;
+
+
+    /* ⚠️ LA TAVOLOZZA SEMANTICA, che qui dentro non c'era proprio.
+       Questi nove colori erano definiti una volta sola, in :root, e valevano
+       identici nei due temi. Misurati come TESTO — ed è così che si usano, in
+       pastiglie tipo `text-success bg-success/15` e nelle etichette delle
+       epiche — fallivano quasi tutti: verde 2,30 : 1 sul bianco, ambra 2,14,
+       azzurro 2,85, e il rosso P0 3,72 sul fondo scuro. Il minimo è 4,5.
+       Adesso ogni valore è calcolato per il fondo del suo tema, e va
+       rimisurato se lo si cambia. */
+    --priority-p0: 0 72% 60%;
+    --priority-p1: 25 80% 50%;
+    --priority-p2: 220 10% 53%;
+    --success: 142 56% 50%;
+    --warning: 38 77% 50%;
+    --info: 199 74% 50%;
+    --epic-auth: 280 52% 60%;
+    --epic-dashboard: 199 74% 50%;
+    --epic-api: 142 56% 50%;
+    --sidebar-background: 228 14% 8%;
+    --sidebar-foreground: 220 10% 55%;
+    --sidebar-accent: 228 14% 14%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 228 14% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition-property: background-color, color, border-color;
+    transition-duration: 250ms;
+    transition-timing-function: ease;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .font-mono-id {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+}

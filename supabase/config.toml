@@ -1,0 +1,18 @@
+# Local identifier for the Supabase CLI only. The remote project comes from
+# `npx supabase link --project-ref <your-ref>`, never from this file.
+project_id = "agent-sprint-board"
+
+# `verify_jwt = false` NON vuol dire "senza autenticazione".
+#
+# Vuol dire che il controllo del token non lo fa il guardiano di Supabase, ma
+# la funzione stessa (vedi supabase/functions/mcp/trasporto.ts). Serve perché
+# un client MCP deve poter fare due cose senza token: leggere i metadati della
+# risorsa protetta, e ricevere una 401 che gli dica DOVE chiedere il permesso.
+# Col guardiano acceso, tutte e due queste richieste verrebbero respinte prima
+# di arrivare al nostro codice, con una 401 muta — e il collegamento non
+# partirebbe mai, senza che niente spieghi perché.
+#
+# È la riga che, mancando, costa un'ora a chiunque la incontri per la prima
+# volta. Il collaudo la verifica.
+[functions.mcp]
+verify_jwt = false

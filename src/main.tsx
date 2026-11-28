@@ -1,0 +1,36 @@
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
+// Il marchio del cliente, DOPO index.css: sovrascrive i colori del sistema
+// senza toccare nessun componente. Per un marchio nuovo: copiate esempio.css,
+// cambiate i colori (tema chiaro E scuro) e puntate questa riga sul file nuovo.
+import "./marchio/esempio.css";
+import { PRODOTTO } from "./prodotto";
+
+// Il titolo della scheda del browser. Sta qui e non in index.html perché
+// `prodotto.ts` promette di essere l'unico posto da riempire per un cliente
+// nuovo: se il titolo restasse scritto a mano nell'HTML sarebbe un secondo
+// posto da ricordare, e quello dimenticato sarebbe sempre questo.
+// (Il <title> statico in index.html va cambiato a mano: serve a chi incolla il
+// link in Slack o in WhatsApp, che non esegue il JavaScript.)
+document.title = `${PRODOTTO.nome} · ${PRODOTTO.promessa}`;
+
+// E l'icona della linguetta, per lo stesso motivo. Qui c'era un
+// `public/favicon.ico` del template: restava lì anche dopo aver vestito il
+// cliente, perché al favicon non pensa nessuno, e si vedeva su ogni scheda
+// aperta. Disegnarla qui la lega alla sigla, come il logo dentro l'app.
+const icona = document.createElement("link");
+icona.rel = "icon";
+icona.type = "image/svg+xml";
+icona.href =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+      `<rect width="100" height="100" rx="22" fill="#111"/>` +
+      `<text x="50" y="52" text-anchor="middle" dominant-baseline="central" ` +
+      `font-family="system-ui,sans-serif" font-size="58" font-weight="700" fill="#fff">` +
+      `${PRODOTTO.sigla}</text></svg>`,
+  );
+document.head.appendChild(icona);
+
+createRoot(document.getElementById("root")!).render(<App />);

@@ -1,0 +1,65 @@
+/* Marchio di esempio — copia questo file, non modificarlo.
+   Un indaco: sostituiscilo coi tuoi colori, in tutti e due i blocchi
+   (:root e .dark), e aggiorna l'import in src/main.tsx.
+
+   Niente @layer qui dentro: questo file si carica DOPO index.css, dove :root e
+   .dark stanno dentro @layer base. Una regola fuori layer batte sempre una
+   dentro un layer, quindi queste variabili vincono senza bisogno di !important.
+
+   Qui dentro ci sono SOLO colori. Nessun @import di caratteri e nessuna regola
+   sul body: il carattere lo decide index.css (Inter), e una @import messa qui
+   lo scavalcherebbe in ogni schermata senza che nessuno se ne accorga.
+
+   I valori sono in HSL SENZA la funzione hsl() — `243 75% 59%`, non
+   `hsl(243 75% 59%)` e non `#4f46e5`. È il formato che si aspetta Tailwind,
+   che ci costruisce sopra le varianti con l'opacità.
+
+   Attenzione al blocco .dark: nel template di partenza NON ridefiniva
+   --primary e --ring, che restavano quelli del tema chiaro. Qui ci sono, e
+   vanno tenuti: un colore pensato per il bianco su fondo scuro o sparisce o
+   acceca.
+
+   Non cercate --destructive qui dentro: sta in index.css, in tutti e due i
+   temi, perché il rosso di «stai per cancellare» non è un colore del cliente.
+   Questo commento per un giorno l'ha nominato fra i token presenti qui, e non
+   c'era: se aggiungete un token, aggiungetelo anche alla riga che lo elenca. */
+
+:root {
+  --primary: 243 75% 59%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 243 75% 59%;
+
+  --secondary: 243 20% 96%;
+  --secondary-foreground: 243 15% 15%;
+  --accent: 243 20% 96%;
+  --accent-foreground: 243 15% 15%;
+  --muted: 243 18% 96%;
+  --muted-foreground: 243 10% 45%;
+  --border: 243 12% 90%;
+  --input: 243 12% 90%;
+
+  /* La barra laterale ha i suoi token, e stanno in index.css: senza queste due
+     righe restavano quelli dello starter per OGNI cliente, e ogni anello di
+     focus nella barra si vedeva indaco. Non si nota guardando: si nota solo
+     navigando con la tastiera. */
+  --sidebar-primary: 243 75% 59%;
+  --sidebar-ring: 243 75% 59%;
+}
+
+.dark {
+  --primary: 243 90% 72%;
+  --primary-foreground: 243 30% 10%;
+  --ring: 243 90% 72%;
+
+  --secondary: 243 15% 18%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 243 15% 18%;
+  --accent-foreground: 0 0% 98%;
+  --muted: 243 15% 18%;
+  --muted-foreground: 243 10% 65%;
+  --border: 243 12% 22%;
+  --input: 243 12% 22%;
+
+  --sidebar-primary: 243 90% 72%;
+  --sidebar-ring: 243 90% 72%;
+}
