@@ -242,7 +242,7 @@ your own SMTP sender in the Supabase dashboard: the built-in one sends only a
 few emails per hour.
 
 The project uses the same stack Lovable generates (Vite, React, Tailwind,
-shadcn/ui, Supabase), so it can be opened and edited in Lovable too.
+shadcn/ui, Supabase).
 
 ## Make it yours
 
